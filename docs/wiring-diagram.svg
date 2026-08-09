@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">ATK Bokoblin Chest 接線圖</title>
+  <desc id="desc">Arduino AVR 開發板連接 DFPlayer Mini、磁簧開關、四顆 WS2812B LED、喇叭與五伏電源的接線圖。</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .title { font: 700 32px system-ui, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 16px system-ui, sans-serif; fill: #475569; }
+      .module-title { font: 700 20px system-ui, sans-serif; fill: #0f172a; }
+      .module-subtitle { font: 400 14px system-ui, sans-serif; fill: #64748b; }
+      .pin { font: 600 14px ui-monospace, monospace; fill: #1e293b; }
+      .wire-label { font: 700 13px system-ui, sans-serif; paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round; }
+      .note { font: 500 14px system-ui, sans-serif; fill: #334155; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; filter: url(#shadow); }
+      .pin-dot { fill: #ffffff; stroke-width: 3; }
+      .wire { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .power { stroke: #dc2626; }
+      .ground { stroke: #334155; }
+      .serial-rx { stroke: #ea580c; }
+      .serial-tx { stroke: #16a34a; }
+      .switch { stroke: #9333ea; }
+      .data { stroke: #0284c7; }
+      .audio { stroke: #db2777; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="820" rx="24" fill="url(#background)"/>
+  <text class="title" x="60" y="60">ATK Bokoblin Chest 接線圖</text>
+  <text class="subtitle" x="60" y="90">依目前 Arduino 韌體設定：D8、D9、D14、A3／4 顆 WS2812B／5 V 共電源與共地</text>
+
+  <!-- Power supply and buses -->
+  <rect class="box" x="480" y="118" width="240" height="82" rx="16"/>
+  <text class="module-title" x="600" y="150" text-anchor="middle">USB 5 V 電源</text>
+  <text class="module-subtitle" x="600" y="176" text-anchor="middle">建議 1 A 以上</text>
+  <path class="wire power" d="M560 200 V225 H1100"/>
+  <path class="wire ground" d="M640 200 V760 H1100"/>
+  <text class="wire-label" x="1065" y="216" fill="#dc2626">+5 V</text>
+  <text class="wire-label" x="1055" y="751" fill="#334155">GND</text>
+
+  <!-- Arduino -->
+  <rect class="box" x="70" y="250" width="310" height="400" rx="20"/>
+  <rect x="70" y="250" width="310" height="72" rx="20" fill="#dbeafe"/>
+  <path d="M70 302 V322 H380 V302" fill="#dbeafe"/>
+  <text class="module-title" x="225" y="282" text-anchor="middle">Arduino AVR</text>
+  <text class="module-subtitle" x="225" y="306" text-anchor="middle">ATmega32U4／ATmega328P</text>
+
+  <text class="pin" x="105" y="370">D8 · SoftwareSerial RX</text>
+  <text class="pin" x="105" y="430">D9 · SoftwareSerial TX</text>
+  <text class="pin" x="105" y="490">D14 · Reed switch</text>
+  <text class="pin" x="105" y="550">A3 · LED data</text>
+  <text class="pin" x="105" y="610">5 V</text>
+  <text class="pin" x="275" y="610">GND</text>
+
+  <circle class="pin-dot serial-rx" cx="380" cy="365" r="7"/>
+  <circle class="pin-dot serial-tx" cx="380" cy="425" r="7"/>
+  <circle class="pin-dot switch" cx="380" cy="485" r="7"/>
+  <circle class="pin-dot data" cx="380" cy="545" r="7"/>
+  <circle class="pin-dot power" cx="145" cy="650" r="7"/>
+  <circle class="pin-dot ground" cx="305" cy="650" r="7"/>
+  <path class="wire power" d="M145 650 V225"/>
+  <path class="wire ground" d="M305 650 V760"/>
+
+  <!-- Reed switch -->
+  <rect class="box" x="470" y="420" width="220" height="125" rx="18"/>
+  <text class="module-title" x="580" y="453" text-anchor="middle">磁簧開關</text>
+  <text class="module-subtitle" x="580" y="520" text-anchor="middle">箱蓋關閉時接通</text>
+  <circle class="pin-dot switch" cx="470" cy="485" r="7"/>
+  <circle class="pin-dot ground" cx="690" cy="485" r="7"/>
+  <path d="M500 485 H555 M605 485 H660 M555 485 L605 467" fill="none" stroke="#9333ea" stroke-width="4" stroke-linecap="round"/>
+  <path class="wire switch" d="M380 485 H470"/>
+  <path class="wire ground" d="M690 485 H715 V760"/>
+  <text class="wire-label" x="408" y="473" fill="#9333ea">D14</text>
+
+  <!-- DFPlayer -->
+  <rect class="box" x="790" y="260" width="330" height="285" rx="20"/>
+  <rect x="790" y="260" width="330" height="72" rx="20" fill="#ffedd5"/>
+  <path d="M790 312 V332 H1120 V312" fill="#ffedd5"/>
+  <text class="module-title" x="955" y="292" text-anchor="middle">DFPlayer Mini</text>
+  <text class="module-subtitle" x="955" y="316" text-anchor="middle">microSD：/mp3/0001.mp3–0007.mp3</text>
+
+  <text class="pin" x="825" y="370">TX</text>
+  <text class="pin" x="825" y="430">RX</text>
+  <text class="pin" x="825" y="490">VCC</text>
+  <text class="pin" x="1000" y="490">GND</text>
+  <text class="pin" x="925" y="525">SPK1</text>
+  <text class="pin" x="1040" y="525">SPK2</text>
+
+  <circle class="pin-dot serial-rx" cx="790" cy="365" r="7"/>
+  <circle class="pin-dot serial-tx" cx="790" cy="425" r="7"/>
+  <circle class="pin-dot power" cx="850" cy="545" r="7"/>
+  <circle class="pin-dot ground" cx="1050" cy="545" r="7"/>
+  <circle class="pin-dot audio" cx="955" cy="545" r="7"/>
+  <circle class="pin-dot audio" cx="1090" cy="545" r="7"/>
+
+  <!-- Serial wiring and resistor -->
+  <path class="wire serial-rx" d="M380 365 H790"/>
+  <text class="wire-label" x="535" y="353" fill="#ea580c">DFPlayer TX → D8</text>
+  <path class="wire serial-tx" d="M380 425 H535"/>
+  <rect x="535" y="411" width="105" height="28" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="pin" x="587" y="430" text-anchor="middle">1 kΩ</text>
+  <path class="wire serial-tx" d="M640 425 H790"/>
+  <text class="wire-label" x="650" y="413" fill="#16a34a">D9 → DFPlayer RX</text>
+
+  <!-- DFPlayer power -->
+  <path class="wire power" d="M850 545 V225"/>
+  <path class="wire ground" d="M1050 545 V760"/>
+
+  <!-- Speaker -->
+  <rect class="box" x="955" y="610" width="165" height="95" rx="18"/>
+  <text class="module-title" x="1037" y="647" text-anchor="middle">喇叭</text>
+  <text class="module-subtitle" x="1037" y="675" text-anchor="middle">4 Ω／3 W</text>
+  <path class="wire audio" d="M955 545 V578 H990 V610"/>
+  <path class="wire audio" d="M1090 545 V610"/>
+  <text class="wire-label" x="976" y="576" fill="#db2777">SPK1／SPK2</text>
+
+  <!-- LEDs -->
+  <rect class="box" x="450" y="610" width="430" height="105" rx="18"/>
+  <text class="module-title" x="475" y="642">WS2812B × 4</text>
+  <text class="module-subtitle" x="475" y="670">DIN</text>
+  <circle cx="650" cy="663" r="20" fill="#fef3c7" stroke="#0284c7" stroke-width="3"/>
+  <circle cx="705" cy="663" r="20" fill="#dcfce7" stroke="#0284c7" stroke-width="3"/>
+  <circle cx="760" cy="663" r="20" fill="#dbeafe" stroke="#0284c7" stroke-width="3"/>
+  <circle cx="815" cy="663" r="20" fill="#fce7f3" stroke="#0284c7" stroke-width="3"/>
+  <path class="wire data" d="M380 545 H415 V663 H450"/>
+  <text class="wire-label" x="395" y="575" fill="#0284c7">A3 → DIN</text>
+  <path class="wire power" d="M610 610 V225"/>
+  <path class="wire ground" d="M865 715 V760"/>
+  <text class="wire-label" x="619" y="602" fill="#dc2626">5 V</text>
+  <text class="wire-label" x="830" y="742" fill="#334155">GND</text>
+
+  <!-- Notes -->
+  <circle cx="75" cy="760" r="7" fill="#dc2626"/>
+  <text class="note" x="92" y="765">所有模組必須共地；WS2812B 與 DFPlayer 使用同一組穩定 5 V 電源。</text>
+</svg>
